@@ -3,17 +3,17 @@
 ## Installation
 
 ```
-yarn add 19h47/19h47-scripts
+pnpm add 19h47/19h47-scripts
 ```
 
 ## Usage
 
 ```
-yarn 19h47-scripts dev
+pnpm 19h47-scripts dev
 ```
 
 ```
-yarn 19h47-scripts prod
+pnpm 19h47-scripts prod
 ```
 
 ## Folder `src`

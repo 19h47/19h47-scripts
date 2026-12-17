@@ -1,0 +1,6 @@
+allowBuilds:
+  "@parcel/watcher": false
+  core-js: false
+  gifsicle: true
+  jpegtran-bin: true
+  optipng-bin: true
