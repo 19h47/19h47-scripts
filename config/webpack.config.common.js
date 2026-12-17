@@ -16,7 +16,6 @@ const ESLintPlugin = require("eslint-webpack-plugin");
 const { WebpackManifestPlugin } = require("webpack-manifest-plugin");
 const SpriteLoaderPlugin = require("svg-sprite-loader/plugin");
 const WebpackNotifierPlugin = require("webpack-notifier");
-const { VueLoaderPlugin } = require("vue-loader");
 const ImageMinimizerPlugin = require("image-minimizer-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 
@@ -25,19 +24,15 @@ const alias = require("./webpack.resolve.alias");
 const rules = require("./webpack.module.rules");
 
 // Webpack utils
-const { resolve } = require("./webpack.utils");
-
-// Options
-const eslintOptions = require("../.eslintrc");
+const { resolve, useVue } = require("./webpack.utils");
 
 const plugins = [
 	new WebpackManifestPlugin({
 		publicPath: "dist/",
 	}),
 	new ESLintPlugin({
-		baseConfig: eslintOptions,
+		overrideConfigFile: require.resolve("../eslint.config.js"),
 	}),
-	new VueLoaderPlugin(),
 	new SpriteLoaderPlugin({ plainSprite: true }),
 	new WebpackNotifierPlugin({
 		title: "Webpack",
@@ -45,6 +40,13 @@ const plugins = [
 		alwaysNotify: true,
 	}),
 ];
+
+// vue-loader requires Vue 3 to load
+if (useVue) {
+	const { VueLoaderPlugin } = require("vue-loader");
+
+	plugins.push(new VueLoaderPlugin());
+}
 
 const staticExists = fs.existsSync(path.join(cwd, "static"));
 
@@ -92,26 +94,8 @@ module.exports = {
 							["jpegtran", { progressive: true }],
 							["optipng", { optimizationLevel: 5 }],
 							// Svgo configuration here https://github.com/svg/svgo#configuration
-							[
-								"svgo",
-								{
-									plugins: [
-										{
-											name: "preset-default",
-											params: {
-												overrides: {
-													removeViewBox: false,
-													addAttributesToSVGElement: {
-														params: {
-															attributes: [{ xmlns: "http://www.w3.org/2000/svg" }],
-														},
-													},
-												},
-											},
-										},
-									],
-								},
-							],
+							// svgo 4 keeps the viewBox by default
+							["svgo", { plugins: ["preset-default"] }],
 						],
 					},
 				},

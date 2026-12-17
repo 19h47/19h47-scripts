@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const spawn = require("cross-spawn");
+const { spawnSync } = require("cross-spawn");
 
 const args = process.argv.slice(2);
 
@@ -16,13 +16,13 @@ if (!script) {
 let result = "";
 
 if ("dev" === script) {
-	result = spawn.sync("webpack", ["--mode=development", "--config", config, "--progress"], {
+	result = spawnSync("webpack", ["--mode=development", "--config", config, "--progress"], {
 		stdio: "inherit",
 	});
 }
 
 if ("prod" === script) {
-	result = spawn.sync("webpack", ["--mode=production", "--config", config, "--progress"], {
+	result = spawnSync("webpack", ["--mode=production", "--config", config, "--progress"], {
 		stdio: "inherit",
 	});
 }
