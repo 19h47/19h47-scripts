@@ -8,7 +8,7 @@
 const { presets, plugins } = require('../.babelrc');
 
 // Webpack Utils
-const { resolve } = require('./webpack.utils');
+const { resolve, useVue } = require('./webpack.utils');
 
 module.exports = [
 	{
@@ -23,7 +23,7 @@ module.exports = [
 			plugins,
 		},
 	},
-	{ test: /\.vue$/, loader: require.resolve('vue-loader') },
+	...(useVue ? [{ test: /\.vue$/, loader: require.resolve('vue-loader') }] : []),
 	{
 		test: /\.(woff2?|eot|ttf|otf|woff|svg)?$/,
 		exclude: [/img/, /icons/],

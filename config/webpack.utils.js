@@ -13,8 +13,12 @@ const cwd = path.resolve(process.cwd());
 // Webpack Plugins
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
-// Check if Tailwind config exists
-const useTailwind = fs.existsSync(path.join(cwd, "tailwind.config.js"));
+const packagePath = path.join(cwd, "package.json");
+const { dependencies = {}, devDependencies = {} } = fs.existsSync(packagePath) ? require(packagePath) : {};
+const dependsOn = name => name in dependencies || name in devDependencies;
+
+const useTailwind = dependsOn("tailwindcss");
+const useVue = dependsOn("vue");
 
 const resolve = (dir) => path.join(cwd, dir);
 
@@ -41,9 +45,9 @@ const getStyleLoader = (sourceMap = true) => {
 				options: {
 					sourceMap,
 					postcssOptions: {
-						plugins: !useTailwind
-							? ["autoprefixer", "cssnano"]
-							: ["postcss-import", "tailwindcss", "autoprefixer", "cssnano"],
+						plugins: useTailwind
+							? [require.resolve("@tailwindcss/postcss"), require.resolve("cssnano")]
+							: [require.resolve("autoprefixer"), require.resolve("cssnano")],
 					},
 				},
 			},
@@ -65,4 +69,4 @@ const getStyleLoader = (sourceMap = true) => {
 	return loaders;
 };
 
-module.exports = { useTailwind, resolve, getStyleLoader };
+module.exports = { useTailwind, useVue, resolve, getStyleLoader };

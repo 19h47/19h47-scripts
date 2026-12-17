@@ -6,12 +6,12 @@
  */
 
 // Webpack utils
-const { resolve } = require('./webpack.utils');
+const { resolve, useVue } = require('./webpack.utils');
 
 module.exports = {
 	'@': resolve('src'),
 
-	vue: 'vue/dist/vue.esm.js',
+	...(useVue && { vue: 'vue/dist/vue.esm-bundler.js' }),
 
 	// scripts
 	animations: resolve('src/scripts/animations'),
