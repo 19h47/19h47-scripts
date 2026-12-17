@@ -3,7 +3,7 @@ const presets = [
 		'@babel/preset-env',
 		{
 			useBuiltIns: 'entry',
-			corejs: '3.33.3',
+			corejs: '3.51',
 		},
 	],
 ];
